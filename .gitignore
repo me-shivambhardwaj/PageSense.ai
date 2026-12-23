@@ -4,3 +4,10 @@ venv/
 __pycache__/
 node_modules/
 .next/
+
+chroma_db/
+
+chroma_db/
+
+chroma_db/
+sample.pdf
