@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Figtree } from "next/font/google";
 
 const font = Figtree({ subsets: ["latin"] });
-const API = "http://127.0.0.1:8000";
+const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 const CHIPS = [
   ["Summarise it", "Summarise this document"],
   ["Key points", "What are the key points?"],
