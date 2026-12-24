@@ -31,8 +31,16 @@ export default function Home() {
   async function run(label: string, path: string, options: RequestInit, done: (data: any) => void) {
     setBusy(label);
     setError("");
-    try {
-      const res = await fetch(API + path, options);
+      try {
+      const res = await fetch(API + path, {
+        ...options,
+        headers: { ...options.headers, Authorization: `Bearer ${sessionStorage.getItem("token")}` },
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem("token");
+        location.reload();
+        return;
+      }
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Request failed");
       done(data);
